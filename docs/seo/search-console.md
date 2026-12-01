@@ -127,6 +127,39 @@ razlog neindeksiranja:
 se pojavi na parovima sr/en ili sr/ru, znači da hreflang nije prihvaćen i tada
 me zovi, jer je to kod.
 
+### Page with redirect — zašto ih je mnogo i zašto to nije kvar
+
+Ovo je skoro uvek najbrojnija stavka na ovom sajtu i **ne znači da te stranice
+nedostaju u indeksu**. To je spisak adresa koje Google zna, a koje vode na
+drugu adresu. Indeksira se odredište.
+
+Sajt ima tri izvora takvih adresa, svi uredni:
+
+1. **Svaka stranica postoji i bez prefiksa jezika.** `/usluge/rasveta` radi i
+   vodi na `/sr/usluge/rasveta`. Tih adresa ima oko devedeset. Namerno su
+   privremeno preusmerenje (307), jer odredište zavisi od jezika posetioca —
+   trajno bi ih zaključalo na srpski i za one kojima treba engleski.
+2. **`http://` i `www.` varijante.** Ako je nalog otvoren kao *Domain property*,
+   on pokriva i njih, pa se svaka stranica pojavljuje u do tri oblika. Dva vode
+   na treći.
+3. **`/` vodi na `/sr`.** Jedna adresa.
+
+Ništa od toga se ne popravlja i ne treba dirati.
+
+**Šta ovde jeste greška:** adresa u kojoj jezik već stoji, a koja se i dalje
+preusmerava, na primer `/en/alati` umesto `/en/tools`. Takve su od 1. decembra
+2026. trajne (308), generisane iz tabele putanja u `web/src/i18n/routing.ts`
+preko `redirects()` u `web/next.config.ts`. Ako se u tom spisku pojavi nešto
+takvo a nije 308, to je kod i moje je.
+
+### Broj koji zapravo meri problem
+
+Umesto broja neindeksiranih, gleda se **Sitemaps → sitemap.xml → See page
+indexing**. Taj izveštaj pokriva samo 176 adresa koje sajt sam prijavljuje, bez
+preusmerenih dvojnika. Odnos *indeksirano : prijavljeno* je jedina brojka koja
+nešto govori. Ako je u njoj većina srpskih stranica usluga i opština, sajt radi
+kako treba, ma šta pisalo u ukupnom izveštaju.
+
 ## 5. Ostalo u konzoli, po redu isplativosti
 
 **Sitemaps → Coverage.** Jednom mesečno, samo da broj otkrivenih URL-ova prati
