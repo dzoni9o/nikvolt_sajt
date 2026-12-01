@@ -14,6 +14,7 @@ import {
   Calculator,
 } from "lucide-react";
 import { routing } from "@/i18n/routing";
+import { alternatesForRoute } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -23,16 +24,15 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: "Meta.Tools" });
-  const languages = Object.fromEntries(
-    routing.locales.map((l) => [l, `/${l}/alati`]),
-  );
   return {
     title: t("title"),
     description: t("description"),
-    alternates: {
-      canonical: `/${locale}/alati`,
-      languages: { ...languages, "x-default": `/${routing.defaultLocale}/alati` },
-    },
+    // Kroz `alternatesForRoute`, a ne spajanjem stringova. Ranije je ovde
+    // stajalo `/${locale}/alati`, pa je stranica na /en/tools tvrdila da joj je
+    // canonical /en/alati — URL koji ne postoji pod tim imenom. Sitemap je
+    // istovremeno slao /en/tools, jer on ide kroz istu tabelu putanja. Google
+    // je takvu stranicu svrstavao pod „Page with redirect". Isto na ruskom.
+    alternates: alternatesForRoute("/alati", locale),
   };
 }
 
